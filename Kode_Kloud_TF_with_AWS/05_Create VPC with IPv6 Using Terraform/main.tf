@@ -1,0 +1,11 @@
+# 1. Create the VPC with an auto-assigned IPv6 CIDR block
+resource "aws_vpc" "datacenter-vpc" {
+  cidr_block                       = "10.0.0.0/16"
+  assign_generated_ipv6_cidr_block = true
+  enable_dns_support               = true
+  enable_dns_hostnames             = true
+
+  tags = {
+    Name = "datacenter-vpc"
+  }
+}
