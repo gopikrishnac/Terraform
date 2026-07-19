@@ -1,0 +1,20 @@
+#create a deployment in Kubernetes using the following YAML configuration:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: httpd
+  labels:
+    app: httpd-app
+spec:
+  replicas: 3    
+  selector:
+    matchLabels:
+      app: httpd-app
+  template:
+    metadata:
+      labels:
+        app: httpd-app   
+    spec:
+      containers: 
+      - name: httpd-app
+        image: httpd:latest
