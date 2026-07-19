@@ -1,11 +1,15 @@
-resource "null_resource" "s3_cleanup" {
+resource "aws_s3_bucket" "my_bucket" {
+  bucket = "datacenter-cp-2476"
+  acl    = "private"
+
+  tags = {
+    Name        = "datacenter-cp-2476"
+  }
+}
+
+resource "null_resource" "s3_update_data" {
   # Provisioner to download bucket contents to the host directory
   provisioner "local-exec" {
-    command = "aws s3 cp s3://xfusion-bck-7003 /opt/s3-backup/ --recursive"
-  }
-
-  # Provisioner to forcefully empty and delete the S3 bucket
-  provisioner "local-exec" {
-    command = "aws s3 rb s3://xfusion-bck-7003 --force"
+    command = "aws s3 cp /tmp/datacenter.txt s3://datacenter-cp-2476"
   }
 }

@@ -1,6 +1,6 @@
 resource "aws_s3_bucket" "s3_ran_bucket" {
   bucket = "nautilus-s3-24296"
-  acl    = "private"
+  #acl    = "private"
 
   tags = {
     Name        = "nautilus-s3-24296"
